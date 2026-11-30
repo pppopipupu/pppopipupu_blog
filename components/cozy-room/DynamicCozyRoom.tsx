@@ -99,6 +99,31 @@ const NeonFantasyVillaScene = dynamic(
   }
 );
 
+const VaporwaveCityScene = dynamic(
+  () => import("./vaporwave-city/VaporwaveCityScene"),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        style={{
+          width: "100%",
+          height: "700px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: "linear-gradient(180deg, #0b0220 0%, #3c096c 55%, #ff2a85 100%)",
+          color: "#00f5ff",
+          fontFamily: '"Comic Sans MS", "Comic Sans", "Maple Mono NL", monospace',
+          fontSize: "1.2rem",
+          textShadow: "-2px 0 #ff2a85, 2px 0 #00f5ff, 0 0 14px #ff2a85",
+        }}
+      >
+        <span className="blink-text">╔══ LOADING 蒸汽波 3D 梦幻都市 ◈ VAPORWAVE CITY ══╗</span>
+      </div>
+    ),
+  }
+);
+
 const CozyRoomScene = dynamic(() => import("./CozyRoomScene"), {
   ssr: false,
   loading: () => (
@@ -142,7 +167,7 @@ const LineArtScene = dynamic(() => import("./LineArtScene"), {
 });
 
 type VersionId = "remaster" | "legacy";
-type SceneId = "cottage" | "village" | "neon-town" | "neon-villa";
+type SceneId = "cottage" | "village" | "neon-town" | "neon-villa" | "vaporwave-city";
 
 const VERSION_BTN_BASE: React.CSSProperties = {
   fontFamily: "monospace",
@@ -211,7 +236,8 @@ export default function DynamicCozyRoom() {
   }, []);
 
   const frameloop = inView ? "always" : "never";
-  const isNeonScene = scene === "neon-town" || scene === "neon-villa";
+  const isNeonScene =
+    scene === "neon-town" || scene === "neon-villa" || scene === "vaporwave-city";
 
   const handleVersionChange = (nextVersion: VersionId) => {
     setVersion(nextVersion);
@@ -253,13 +279,15 @@ export default function DynamicCozyRoom() {
           fontFamily: "monospace",
         }}
       >
-        {scene === "neon-town"
-          ? "建筑消隐线宏伟中世纪城镇（Gemini 4 Neon版 · 鼠标拖拽旋转 / WASD 漫游）"
-          : scene === "neon-villa"
-            ? "西幻 DND 深林三层剖面大别墅（Gemini 4 Neon版 · 鼠标拖拽旋转 / WASD 漫游）"
-            : version === "remaster"
-              ? "低多边形林间小屋 / 建筑墨线中世纪村庄（Gemini 4 Hydrogen Remaster版）"
-              : "温馨低多边形卧室 / 黑白线条中世纪村庄（V4 Flash GA版（过去的回忆））"}
+        {scene === "vaporwave-city"
+          ? "蒸汽波 3D 梦幻海滨都市（pppopipupu 仮想五十音 · 鼠标拖拽旋转 / WASD 漫游）"
+          : scene === "neon-town"
+            ? "建筑消隐线宏伟中世纪城镇（Gemini 4 Neon版 · 鼠标拖拽旋转 / WASD 漫游）"
+            : scene === "neon-villa"
+              ? "西幻 DND 深林三层剖面大别墅（Gemini 4 Neon版 · 鼠标拖拽旋转 / WASD 漫游）"
+              : version === "remaster"
+                ? "低多边形林间小屋 / 建筑墨线中世纪村庄（Gemini 4 Hydrogen Remaster版）"
+                : "温馨低多边形卧室 / 黑白线条中世纪村庄（V4 Flash GA版（过去的回忆））"}
       </p>
 
       {/* Version Selector Tabs */}
@@ -336,10 +364,20 @@ export default function DynamicCozyRoom() {
         >
           低多边形温馨小屋（Gemini 4 Neon版）
         </button>
+        <button
+          role="tab"
+          aria-selected={scene === "vaporwave-city"}
+          className={`vaporwave-switch-btn${scene === "vaporwave-city" ? " vaporwave-switch-btn--active" : ""}`}
+          onClick={() => setScene("vaporwave-city")}
+        >
+          蒸汽波 3D 都市 (VAPORWAVE)
+        </button>
       </div>
 
       {mounted ? (
-        scene === "neon-town" ? (
+        scene === "vaporwave-city" ? (
+          <VaporwaveCityScene frameloop={frameloop} />
+        ) : scene === "neon-town" ? (
           <NeonMedievalTownScene frameloop={frameloop} />
         ) : scene === "neon-villa" ? (
           <NeonFantasyVillaScene frameloop={frameloop} />
