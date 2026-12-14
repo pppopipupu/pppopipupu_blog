@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="484" height="660" viewBox="0 0 242 330">
+  <defs>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#32197a"/><stop offset=".55" stop-color="#e254ff"/><stop offset="1" stop-color="#ffac8c"/>
+    </linearGradient>
+    <linearGradient id="chrome" x2=".3" y2="1">
+      <stop stop-color="#fff"/><stop offset=".35" stop-color="#72ffff"/><stop offset=".5" stop-color="#5861ed"/><stop offset=".62" stop-color="#301577"/><stop offset="1" stop-color="#ffa8e6"/>
+    </linearGradient>
+    <path id="spark" d="M0-14Q1-2 10 0Q1 2 0 14Q-1 2-10 0Q-1-2 0-14" fill="white"/>
+    <pattern id="lines" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 0h8" stroke="#ffd1ff" opacity=".5"/></pattern>
+  </defs>
+  <path fill="url(#night)" d="M0 0h242v330H0z"/>
+  <circle cx="121" cy="151" r="106" fill="#ff90cf"/>
+  <path fill="url(#lines)" d="M0 0h242v330H0z"/>
+  <use href="#spark" x="21" y="78"/><use href="#spark" x="214" y="36"/>
+  <g stroke-linejoin="round" stroke="#22134f" stroke-width="6">
+    <path d="M22 330Q33 240 119 240T221 330" fill="url(#chrome)"/>
+    <path d="M42 160C26 9 216 9 200 160" stroke-width="22" fill="none"/>
+    <path d="M42 160C26 9 216 9 200 160" stroke-width="9" stroke="#67fffb" fill="none"/>
+    <path d="M34 148L43 63Q45 50 56 59L95 101Q120 96 147 101L186 59Q197 50 199 63L208 148Q237 245 121 252Q5 245 34 148" fill="#f5edff"/>
+    <path d="M48 130L53 78L81 108M194 130L189 78L161 108" stroke-width="3" fill="#ff72bb"/>
+    <path d="M44 162Q46 134 79 136H163Q196 134 198 162L193 187Q188 208 165 207L135 199Q121 192 107 199L77 207Q54 208 49 187Z" fill="#191640"/>
+    <path d="M66 175q12-28 25 0m60 0q12-28 25 0" stroke="#62fff4" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M105 218q7 12 16 0q9 12 16 0m-20-6h8l-4 4Z" stroke-width="4" fill="#ff91cd"/>
+    <path d="M19 144h20v69H19q-19-35 0-69M223 144h-20v69h20q19-35 0-69" fill="url(#chrome)"/>
+    <path d="M204 202q2 29-35 29" fill="none"/><rect x="151" y="224" width="25" height="13" rx="6" fill="#ff64be" stroke-width="3"/>
+    <path d="M60 280l61 33 61-33-12-29-49 20-49-20Z" fill="#362579"/>
+    <circle cx="121" cy="283" r="17" fill="#ff62b1"/>
+  </g>
+  <use href="#spark" x="121" y="283"/><use href="#spark" x="189" y="139"/>
+  <text x="121" y="25" font-family="monospace" font-size="16" letter-spacing="3" fill="#c7ffff" text-anchor="middle">FM /  99.8</text>
+</svg>

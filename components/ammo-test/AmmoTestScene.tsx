@@ -311,9 +311,9 @@ export default function AmmoTestScene() {
     if (!canvasRef.current || !mountRef.current) return;
 
     let animId: number;
-    const clock = new THREE.Clock();
     let frameCounter = 0;
     let lastTime = performance.now();
+    let lastFrameTime = performance.now();
 
     const canvas = canvasRef.current;
     const width = mountRef.current.clientWidth || 800;
@@ -402,7 +402,9 @@ export default function AmmoTestScene() {
         const renderLoop = () => {
           animId = requestAnimationFrame(renderLoop);
 
-          const delta = Math.min(clock.getDelta(), 0.03);
+          const frameNow = performance.now();
+          const delta = Math.min((frameNow - lastFrameTime) / 1000, 0.03);
+          lastFrameTime = frameNow;
 
           if (physicsWorldRef.current && ammoRef.current) {
             const gVec = new ammoRef.current.btVector3(0, configRef.current.gravity, 0);

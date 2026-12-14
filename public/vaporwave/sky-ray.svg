@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1522" height="718" viewBox="0 0 761 359">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#151555"/><stop offset=".41" stop-color="#8033df"/><stop offset=".78" stop-color="#fe619a"/><stop offset="1" stop-color="#300957"/>
+    </linearGradient>
+    <linearGradient id="foil" x2=".18" y2="1">
+      <stop stop-color="#88fbff"/><stop offset=".22" stop-color="#3392ef"/><stop offset=".44" stop-color="#f0ffff"/><stop offset=".49" stop-color="#4be3ff"/><stop offset=".58" stop-color="#4035de"/><stop offset=".77" stop-color="#ad68ff"/><stop offset=".87" stop-color="#ffbada"/><stop offset="1" stop-color="#76efff"/>
+    </linearGradient>
+    <pattern id="stripes" width="8" height="14" patternUnits="userSpaceOnUse"><path d="M0 2h8v10H0z" fill="#ffdd90"/></pattern>
+    <path id="shine" d="M0-20Q1-2 15 0Q1 2 0 20Q-1 2-15 0Q-1-2 0-20" fill="white"/>
+  </defs>
+  <path fill="url(#dusk)" d="M0 0h761v359H0z"/>
+  <circle cx="564" cy="178" r="138" fill="url(#stripes)"/>
+  <path d="M0 302l43-42 24 17 55-61 78 67 55-19 63 36 64-15 27 10 55-41 42 18 39-42 53 45 94-75 69 25v134H0Z" fill="#281653"/>
+  <path d="M0 302h761M0 310h761M0 326h761M0 350h761M390 302L43 359M390 302l-154 57M390 302l-46 57M390 302l66 57M390 302l184 57M390 302l329 57" stroke="#f889ff" fill="none"/>
+  <g fill="url(#foil)" stroke="#84ffff" stroke-width="3">
+    <path d="M296 133Q388 108 484 70Q533 52 548 54Q497 102 476 166L440 183Z"/>
+    <path d="M410 158Q530 208 601 169T741 94Q603 172 583 193T420 190Z"/>
+    <path d="M223 182Q296 79 465 152Q512 174 499 187Q465 208 370 213Q273 290 100 280Q179 226 210 185L165 190Q143 190 144 172Q159 182 223 162Z"/>
+  </g>
+  <path d="M370 213Q267 237 101 280Q225 245 301 178M228 163Q268 121 356 133Q272 140 244 172" fill="#3127a2"/>
+  <ellipse cx="249" cy="166" rx="11" ry="5" fill="#ff62af"/>
+  <use href="#shine" x="193" y="110"/><use href="#shine" x="455" y="161"/><use href="#shine" x="560" y="48"/>
+  <g fill="white" font-family="monospace" font-weight="bold"><text x="24" y="57" font-size="46" letter-spacing="6">SKY RAY</text><text x="28" y="88" font-size="19" letter-spacing="5">ORBITAL EXPRESS</text><text x="553" y="338" font-size="18">BAY 03 → LUNA 01</text></g>
+</svg>

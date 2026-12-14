@@ -52,7 +52,14 @@ const nextConfig: NextConfig = {
     }
     return config;
   },
-  turbopack: {},
+  turbopack: {
+    rules: {
+      "*": {
+        condition: { path: /onnxruntime-web[\\/]dist[\\/]ort[^\\/]*\.mjs$/ },
+        loaders: ["./scripts/ort-wasm-url-loader.cjs"],
+      },
+    },
+  },
 };
 
 export default nextConfig;

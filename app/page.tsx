@@ -13,7 +13,6 @@ import DynamicCozyRoom from "../components/cozy-room/DynamicCozyRoom";
 import DynamicThunderExperience from "../components/thunder/DynamicThunderExperience";
 import DynamicIntroPrelude from "@/components/intro/DynamicIntroPrelude";
 import type { IntroTarget } from "@/components/intro/DynamicIntroPrelude";
-import { INTRO_OVERLAY_Z_INDEX } from "@/components/intro/introConfig";
 import {
   HERO_CAMERA,
   HERO_EMISSIVE_BASE,
@@ -103,7 +102,7 @@ const INTRO_SETTING_KEY = "pppopipupu.intro-enabled";
 export default function Home() {
   const [isLLMActive, setIsLLMActive] = React.useState(false);
   const [isAprilFools, setIsAprilFools] = React.useState(false);
-  // null = preference not read yet (first paint shows a black plate so the page never flashes).
+  // null = preference not read yet; the drawer appears once localStorage has been checked.
   const [introEnabled, setIntroEnabled] = useState<boolean | null>(null);
   const [introRun, setIntroRun] = useState(0);
   const [introFinished, setIntroFinished] = useState(false);
@@ -119,7 +118,8 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const enabled = window.localStorage.getItem(INTRO_SETTING_KEY) !== "off";
+    // Intro is opt-in: only an explicit "on" plays the boot sequence.
+    const enabled = window.localStorage.getItem(INTRO_SETTING_KEY) === "on";
     setIntroEnabled(enabled);
     setCanvasSpin(!enabled);
     setIntroFinished(!enabled);
@@ -192,10 +192,6 @@ export default function Home() {
         overflow: "hidden"
       }}
     >
-      {introEnabled === null && (
-        // Preference still unknown: hold the page behind the same black plate the intro starts on.
-        <div style={{ position: "fixed", inset: 0, zIndex: INTRO_OVERLAY_Z_INDEX + 1, backgroundColor: "#000000" }} />
-      )}
       {showIntro && (
         <DynamicIntroPrelude
           key={introRun}

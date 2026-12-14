@@ -2,7 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { effect, frameLoop, init, surface } from "vgpu";
+import { prepareShader } from "@vgpu/wgsl/prepare";
 import { UNIVERSE_SHADER } from "./universe-shader";
+
+// vgpu 0.6 takes a prepared ShaderSource (reflection + checksum), not the raw WGSL string.
+const UNIVERSE_SOURCE = prepareShader(UNIVERSE_SHADER, "universe-shader.wgsl");
 
 // Scroll pixels to burst energy: a 260px jump fills the burst, so both a mouse wheel notch and a
 // trackpad flick register on the first frame.
@@ -48,7 +52,7 @@ export default function UniverseBackground() {
         pad1: 0,
       };
       const bag = { params: state };
-      const field = effect(gpu, UNIVERSE_SHADER, { set: bag, label: "Article universe background" });
+      const field = effect(gpu, UNIVERSE_SOURCE, { set: bag, label: "Article universe background" });
       gpu.onError((error) => console.error("[universe] gpu error", error));
 
       const stopResize = output.onResize((event) => {

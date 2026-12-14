@@ -186,7 +186,8 @@ export default function SpellLabCanvas({
   return (
     <Canvas
       camera={camera}
-      shadows={shadows}
+      // WebGPURenderer removed PCFSoftShadowMap; "percentage" maps to PCFShadowMap.
+      shadows={shadows ? "percentage" : false}
       style={style}
       dpr={dpr}
       gl={glFactory as unknown as GLProps}

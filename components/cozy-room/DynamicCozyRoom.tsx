@@ -124,6 +124,30 @@ const VaporwaveCityScene = dynamic(
   }
 );
 
+const TerrariaTowerScene = dynamic(
+  () => import("./terraria-tower/TerrariaTowerScene"),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        style={{
+          width: "100%",
+          height: "700px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: "linear-gradient(180deg, #3c2f4d 0%, #6b4e5c 100%)",
+          color: "#ffd966",
+          fontFamily: '"Comic Sans MS", "Comic Sans", "Maple Mono NL", monospace',
+          fontSize: "1.15rem",
+        }}
+      >
+        <span className="blink-text">LOADING 泰拉瑞亚 3D 剖面高塔...</span>
+      </div>
+    ),
+  }
+);
+
 const CozyRoomScene = dynamic(() => import("./CozyRoomScene"), {
   ssr: false,
   loading: () => (
@@ -166,8 +190,29 @@ const LineArtScene = dynamic(() => import("./LineArtScene"), {
   ),
 });
 
-type VersionId = "remaster" | "legacy";
-type SceneId = "cottage" | "village" | "neon-town" | "neon-villa" | "vaporwave-city";
+const AstraScene = dynamic(() => import("./astra/AstraScene"), {
+  ssr: false,
+  loading: () => (
+    <div style={{ height: 700, display: "grid", placeItems: "center", background: "#15142f", color: "#ffddaa" }}>
+      ✦ ASTRA · 正在搭建场景…
+    </div>
+  ),
+});
+
+const astraScenes = [
+  ["cottage", "山村大别墅 · 雪岭山庄"],
+  ["village", "消隐线村庄 · 河湾小镇"],
+  ["city", "Vaporwave Y2K · 霓虹潮汐湾"],
+] as const;
+
+type VersionId = "remaster" | "legacy" | "astra";
+type SceneId =
+  | "cottage"
+  | "village"
+  | "neon-town"
+  | "neon-villa"
+  | "vaporwave-city"
+  | "terraria-tower";
 
 const VERSION_BTN_BASE: React.CSSProperties = {
   fontFamily: "monospace",
@@ -209,6 +254,7 @@ export default function DynamicCozyRoom() {
   const [inView, setInView] = useState(false);
   const [version, setVersion] = useState<VersionId>("remaster");
   const [scene, setScene] = useState<SceneId>("cottage");
+  const [astra, setAstra] = useState<(typeof astraScenes)[number][0]>("cottage");
 
   useEffect(() => {
     const el = containerRef.current;
@@ -237,11 +283,14 @@ export default function DynamicCozyRoom() {
 
   const frameloop = inView ? "always" : "never";
   const isNeonScene =
-    scene === "neon-town" || scene === "neon-villa" || scene === "vaporwave-city";
+    scene === "neon-town" ||
+    scene === "neon-villa" ||
+    scene === "vaporwave-city" ||
+    scene === "terraria-tower";
 
   const handleVersionChange = (nextVersion: VersionId) => {
     setVersion(nextVersion);
-    if (isNeonScene) {
+    if (isNeonScene && nextVersion !== "astra") {
       setScene("village");
     }
   };
@@ -279,8 +328,12 @@ export default function DynamicCozyRoom() {
           fontFamily: "monospace",
         }}
       >
-        {scene === "vaporwave-city"
-          ? "蒸汽波 3D 梦幻海滨都市（pppopipupu 仮想五十音 · 鼠标拖拽旋转 / WASD 漫游）"
+        {version === "astra"
+          ? "Astra · 拖动旋转 · 滚轮缩放 · 点击画布后 WASD 漫游 · 空格上升 / Ctrl 下降 · Home 复位"
+          : scene === "terraria-tower"
+          ? "泰拉瑞亚 14 层 3D 敞开剖面 NPC 高塔（家具与 NPC 复刻 · 鼠标拖拽旋转 / WASD+QE 上下巡览）"
+          : scene === "vaporwave-city"
+            ? "蒸汽波 3D 梦幻海滨都市（pppopipupu 仮想五十音 · 鼠标拖拽旋转 / WASD 漫游）"
           : scene === "neon-town"
             ? "建筑消隐线宏伟中世纪城镇（Gemini 4 Neon版 · 鼠标拖拽旋转 / WASD 漫游）"
             : scene === "neon-villa"
@@ -318,6 +371,14 @@ export default function DynamicCozyRoom() {
         >
           V4 Flash GA版（过去的回忆）
         </button>
+        <button
+          role="tab"
+          aria-selected={version === "astra"}
+          style={version === "astra" ? VERSION_BTN_ACTIVE : VERSION_BTN_BASE}
+          onClick={() => handleVersionChange("astra")}
+        >
+          来源不明的GPT 6.3 Astra制作
+        </button>
       </div>
 
       {/* Scene Selector Tabs */}
@@ -332,50 +393,76 @@ export default function DynamicCozyRoom() {
           margin: "0 0 14px 0",
         }}
       >
-        <button
-          role="tab"
-          aria-selected={scene === "cottage"}
-          style={scene === "cottage" ? BTN_ACTIVE : BTN_BASE}
-          onClick={() => setScene("cottage")}
-        >
-          {version === "remaster" ? "低多边形小屋 (Remaster)" : "温馨卧室 (旧版)"}
-        </button>
-        <button
-          role="tab"
-          aria-selected={scene === "village"}
-          style={scene === "village" ? BTN_ACTIVE : BTN_BASE}
-          onClick={() => setScene("village")}
-        >
-          {version === "remaster" ? "线条村庄 (Remaster)" : "线条村庄 (旧版)"}
-        </button>
-        <button
-          role="tab"
-          aria-selected={scene === "neon-town"}
-          style={scene === "neon-town" ? BTN_ACTIVE : BTN_BASE}
-          onClick={() => setScene("neon-town")}
-        >
-          线条宏伟中世纪城镇（Gemini 4 Neon版）
-        </button>
-        <button
-          role="tab"
-          aria-selected={scene === "neon-villa"}
-          style={scene === "neon-villa" ? BTN_ACTIVE : BTN_BASE}
-          onClick={() => setScene("neon-villa")}
-        >
-          低多边形温馨小屋（Gemini 4 Neon版）
-        </button>
-        <button
-          role="tab"
-          aria-selected={scene === "vaporwave-city"}
-          className={`vaporwave-switch-btn${scene === "vaporwave-city" ? " vaporwave-switch-btn--active" : ""}`}
-          onClick={() => setScene("vaporwave-city")}
-        >
-          蒸汽波 3D 都市 (VAPORWAVE)
-        </button>
+        {version === "astra" ? astraScenes.map(([id, label]) => (
+          <button
+            key={id}
+            role="tab"
+            aria-selected={astra === id}
+            style={astra === id ? BTN_ACTIVE : BTN_BASE}
+            onClick={() => setAstra(id)}
+          >
+            {label}
+          </button>
+        )) : (
+          <>
+            <button
+              role="tab"
+              aria-selected={scene === "cottage"}
+              style={scene === "cottage" ? BTN_ACTIVE : BTN_BASE}
+              onClick={() => setScene("cottage")}
+            >
+              {version === "remaster" ? "低多边形小屋 (Remaster)" : "温馨卧室 (旧版)"}
+            </button>
+            <button
+              role="tab"
+              aria-selected={scene === "village"}
+              style={scene === "village" ? BTN_ACTIVE : BTN_BASE}
+              onClick={() => setScene("village")}
+            >
+              {version === "remaster" ? "线条村庄 (Remaster)" : "线条村庄 (旧版)"}
+            </button>
+            <button
+              role="tab"
+              aria-selected={scene === "neon-town"}
+              style={scene === "neon-town" ? BTN_ACTIVE : BTN_BASE}
+              onClick={() => setScene("neon-town")}
+            >
+              线条宏伟中世纪城镇（Gemini 4 Neon版）
+            </button>
+            <button
+              role="tab"
+              aria-selected={scene === "neon-villa"}
+              style={scene === "neon-villa" ? BTN_ACTIVE : BTN_BASE}
+              onClick={() => setScene("neon-villa")}
+            >
+              低多边形温馨小屋（Gemini 4 Neon版）
+            </button>
+            <button
+              role="tab"
+              aria-selected={scene === "vaporwave-city"}
+              className={`vaporwave-switch-btn${scene === "vaporwave-city" ? " vaporwave-switch-btn--active" : ""}`}
+              onClick={() => setScene("vaporwave-city")}
+            >
+              蒸汽波 3D 都市 (VAPORWAVE)
+            </button>
+            <button
+              role="tab"
+              aria-selected={scene === "terraria-tower"}
+              className={`terraria-switch-btn${scene === "terraria-tower" ? " terraria-switch-btn--active" : ""}`}
+              onClick={() => setScene("terraria-tower")}
+            >
+              泰拉瑞亚 3D 高塔 (TERRARIA)
+            </button>
+          </>
+        )}
       </div>
 
       {mounted ? (
-        scene === "vaporwave-city" ? (
+        version === "astra" ? (
+          <AstraScene scene={astra} frameloop={frameloop} />
+        ) : scene === "terraria-tower" ? (
+          <TerrariaTowerScene frameloop={frameloop} />
+        ) : scene === "vaporwave-city" ? (
           <VaporwaveCityScene frameloop={frameloop} />
         ) : scene === "neon-town" ? (
           <NeonMedievalTownScene frameloop={frameloop} />
